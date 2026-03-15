@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"g/sprint5_hw/internal/personaldata"
-	"g/sprint5_hw/internal/spentenergy"
+	"github.com/Yandex-Practicum/tracker/internal/personaldata"
+	"github.com/Yandex-Practicum/tracker/internal/spentenergy"
 )
 
 type Training struct {
@@ -38,6 +38,13 @@ func (t *Training) Parse(datastring string) (err error) {
 	}
 	t.Duration = duration
 
+	if t.Steps <= 0 {
+		return errors.New("steps must be positive")
+	}
+	if t.Duration <= 0 {
+		return errors.New("duration must be positive")
+	}
+
 	return nil
 }
 
@@ -64,7 +71,7 @@ func (t Training) ActionInfo() (string, error) {
 	}
 
 	result := fmt.Sprintf(
-		"Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f",
+		"Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n",
 		t.TrainingType,
 		t.Duration.Hours(),
 		distance,

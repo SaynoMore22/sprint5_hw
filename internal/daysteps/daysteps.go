@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"g/sprint5_hw/internal/personaldata"
-	"g/sprint5_hw/internal/spentenergy"
+	"github.com/Yandex-Practicum/tracker/internal/personaldata"
+	"github.com/Yandex-Practicum/tracker/internal/spentenergy"
 )
 
 type DaySteps struct {
@@ -35,6 +35,13 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	}
 	ds.Duration = duration
 
+	if ds.Steps <= 0 {
+		return errors.New("steps must be positive")
+	}
+	if ds.Duration <= 0 {
+		return errors.New("duration must be positive")
+	}
+
 	return nil
 }
 
@@ -47,7 +54,7 @@ func (ds DaySteps) ActionInfo() (string, error) {
 	}
 
 	result := fmt.Sprintf(
-		"Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.",
+		"Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n",
 		ds.Steps,
 		distance,
 		calories,
